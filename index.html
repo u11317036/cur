@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sound Interactive 聲音互動範例總覽</title>
+  <style>
+    :root {
+      --bg: #040713;
+      --bg-soft: #080c1c;
+      --accent: #4f9cff;
+      --accent-soft: rgba(79, 156, 255, 0.16);
+      --accent-strong: rgba(79, 156, 255, 0.8);
+      --text-main: #f9fbff;
+      --text-sub: #a7b4d7;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --card-radius: 18px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 18px 40px;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #222d60 0, #040713 52%, #000 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1080px;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 118, 255, 0.1);
+      border: 1px solid rgba(99, 179, 255, 0.4);
+      width: fit-content;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #d0e3ff;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fff, #6bdcff);
+      box-shadow: 0 0 10px rgba(107, 220, 255, 0.9);
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 32px);
+      margin: 0;
+      letter-spacing: 0.03em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    h1 span.highlight {
+      background: linear-gradient(120deg, #67d3ff, #c4ff8f);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 640px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-sub);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10, 16, 35, 0.9);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .chip-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+    }
+    .chip-basic {
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+    }
+    .chip-practice {
+      background: linear-gradient(135deg, #f97316, #facc15);
+    }
+    .chip-challenge {
+      background: linear-gradient(135deg, #f97373, #fb7185);
+    }
+    .chip-boss {
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+    }
+
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    section {
+      background: linear-gradient(145deg, rgba(7, 12, 32, 0.96), rgba(8, 17, 44, 0.96));
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(79, 156, 255, 0.12);
+      border: 1px solid rgba(79, 156, 255, 0.35);
+      color: #cbdafe;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .section-note {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .card {
+      position: relative;
+      border-radius: var(--card-radius);
+      padding: 12px 12px 11px;
+      background: radial-gradient(circle at top left, rgba(79, 156, 255, 0.24), transparent 55%),
+                  linear-gradient(145deg, rgba(12, 21, 48, 0.9), rgba(4, 9, 28, 0.98));
+      border: 1px solid rgba(136, 174, 255, 0.32);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      transition:
+        transform 0.18s ease-out,
+        box-shadow 0.18s ease-out,
+        border-color 0.18s ease-out,
+        background-position 0.18s ease-out;
+      background-size: 180% 180%;
+      background-position: 0% 0%;
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 20px 50px rgba(5, 17, 49, 0.9);
+      border-color: rgba(174, 232, 255, 0.85);
+      background-position: 100% 0%;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 -20%, rgba(255, 255, 255, 0.32), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease-out;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-kind {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 6px;
+      color: var(--text-sub);
+    }
+
+    .card-kind span.dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+    }
+    .card-kind.practice span.dot {
+      background: linear-gradient(135deg, #fb923c, #eab308);
+    }
+    .card-kind.challenge span.dot {
+      background: linear-gradient(135deg, #fb7185, #f97373);
+    }
+    .card-kind.boss span.dot {
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+    }
+
+    .card-title {
+      font-size: 14px;
+      margin: 0 0 2px;
+    }
+
+    .card-subtitle {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #9ba9d0;
+    }
+
+    .meta-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(156, 163, 255, 0.5);
+      background: rgba(12, 20, 60, 0.7);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .card a {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hint {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #7786b1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hint span {
+      opacity: 0.9;
+    }
+
+    .kbd {
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 255, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      font-size: 10px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 24px 14px 28px;
+      }
+      section {
+        padding: 14px 12px 13px;
+      }
+      .card {
+        padding: 11px 11px 10px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>講義範例入口 · Sound Interactive</span>
+      </div>
+      <h1>
+        <span class="highlight">聲音互動</span> 視覺化範例總覽
+      </h1>
+      <p class="subtitle">
+        點選下方任一卡片，就可以打開對應的 p5.js 聲音互動範例。從音量數值、長條音量表，到頻譜分析與 Boss
+        關卡，依照章節循序漸進練習。
+      </p>
+      <div class="legend">
+        <div class="legend-item">
+          <span class="chip-dot chip-basic"></span>
+          <span>入門練習 / Demo</span>
+        </div>
+        <div class="legend-item">
+          <span class="chip-dot chip-practice"></span>
+          <span>實戰練習</span>
+        </div>
+        <div class="legend-item">
+          <span class="chip-dot chip-challenge"></span>
+          <span>挑戰題</span>
+        </div>
+        <div class="legend-item">
+          <span class="chip-dot chip-boss"></span>
+          <span>Boss 關卡</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="sections">
+      <!-- Chapter 1 -->
+      <section>
+        <div class="section-header">
+          <div class="section-title">
+            <h2>第一章：Hello Volume 與音量基礎</h2>
+            <span class="section-tag">Chapter 1 · Amplitude</span>
+          </div>
+          <p class="section-note">從顯示音量數值開始，逐步加上長條圖與歷史折線。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-kind">
+              <span class="dot"></span>
+              <span>入門 Demo</span>
+            </div>
+            <h3 class="card-title">Hello Volume - 聲音視覺化起點</h3>
+            <p class="card-subtitle">顯示即時音量數值，理解 0.0～1.0 的 Amplitude 基本觀念。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 1-1</span>
+              </div>
+              <span>檔案：sound1-1.html</span>
+            </div>
+            <a href="sound1-1.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind">
+              <span class="dot"></span>
+              <span>練習一</span>
+            </div>
+            <h3 class="card-title">練習一：基礎長條音量表</h3>
+            <p class="card-subtitle">將音量映射成水平長條，建立「視覺比例尺」概念。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 1-2</span>
+              </div>
+              <span>檔案：sound1-2.html</span>
+            </div>
+            <a href="sound1-2.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind">
+              <span class="dot"></span>
+              <span>練習二</span>
+            </div>
+            <h3 class="card-title">練習二：紅黃綠警示燈音量表</h3>
+            <p class="card-subtitle">加入門檻值，依音量區間切換綠 / 黃 / 紅三段警示顏色。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 1-3</span>
+              </div>
+              <span>檔案：sound1-3.html</span>
+            </div>
+            <a href="sound1-3.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind">
+              <span class="dot"></span>
+              <span>練習三</span>
+            </div>
+            <h3 class="card-title">練習三：測謊機歷史軌跡圖</h3>
+            <p class="card-subtitle">紀錄音量歷史，畫出向左捲動的折線，就像測謊機。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 1-4</span>
+              </div>
+              <span>檔案：sound1-4.html</span>
+            </div>
+            <a href="sound1-4.html"></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chapter 2 -->
+      <section>
+        <div class="section-header">
+          <div class="section-title">
+            <h2>第二章：會呼吸的球體與能量方塊</h2>
+            <span class="section-tag">Chapter 2 · Motion</span>
+          </div>
+          <p class="section-note">把音量轉成大小、亮度與旋轉速度，做出音樂隨機呼吸與旋轉。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-kind practice">
+              <span class="dot"></span>
+              <span>實戰一</span>
+            </div>
+            <h3 class="card-title">實戰一：會呼吸的發光球體</h3>
+            <p class="card-subtitle">利用 Mapping 與透明度，讓中央光球隨音量縮放與閃爍。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 2-1</span>
+              </div>
+              <span>檔案：sound2-1.html</span>
+            </div>
+            <a href="sound2-1.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind practice">
+              <span class="dot"></span>
+              <span>實戰二</span>
+            </div>
+            <h3 class="card-title">實戰二：全場閃爍與能量方塊</h3>
+            <p class="card-subtitle">音量同時驅動背景閃爍與方塊大小、旋轉速度。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 2-2</span>
+              </div>
+              <span>檔案：sound2-2.html</span>
+            </div>
+            <a href="sound2-2.html"></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chapter 3 -->
+      <section>
+        <div class="section-header">
+          <div class="section-title">
+            <h2>第三章：平滑化、震動與主鏡頭效果</h2>
+            <span class="section-tag">Chapter 3 · Smoothing & FX</span>
+          </div>
+          <p class="section-note">使用 lerp 平滑音量、加入相機震動與風格化狀態切換。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-kind practice">
+              <span class="dot"></span>
+              <span>實戰三</span>
+            </div>
+            <h3 class="card-title">實戰三：平滑化的能量方塊</h3>
+            <p class="card-subtitle">用 lerp 讓音量變化更平順，視覺跟著「慢半拍」。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 3-1</span>
+              </div>
+              <span>檔案：sound3-1.html</span>
+            </div>
+            <a href="sound3-1.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind practice">
+              <span class="dot"></span>
+              <span>實戰四</span>
+            </div>
+            <h3 class="card-title">實戰四：重低音相機震動</h3>
+            <p class="card-subtitle">重低音門檻觸發畫面抖動，營造主鏡頭震動感。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 3-2</span>
+              </div>
+              <span>檔案：sound3-2.html</span>
+            </div>
+            <a href="sound3-2.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind challenge">
+              <span class="dot"></span>
+              <span>挑戰一</span>
+            </div>
+            <h3 class="card-title">挑戰一：深海裡的史萊姆</h3>
+            <p class="card-subtitle">極慢速平滑，做出黏稠、延遲反應的巨大發光生物。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 3-3</span>
+              </div>
+              <span>檔案：sound3-3.html</span>
+            </div>
+            <a href="sound3-3.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind challenge">
+              <span class="dot"></span>
+              <span>挑戰二</span>
+            </div>
+            <h3 class="card-title">挑戰二：瘋狂的霓虹派對</h3>
+            <p class="card-subtitle">重拍時隨機切換霓虹顏色，加上殘影與旋轉幾何圖形。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 3-4</span>
+              </div>
+              <span>檔案：sound3-4.html</span>
+            </div>
+            <a href="sound3-4.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind challenge">
+              <span class="dot"></span>
+              <span>挑戰三</span>
+            </div>
+            <h3 class="card-title">挑戰三：賽博龐克故障藝術</h3>
+            <p class="card-subtitle">音量切換正常 / 故障兩種極端狀態，做出 glitch 賽博風格。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 3-5</span>
+              </div>
+              <span>檔案：sound3-5.html</span>
+            </div>
+            <a href="sound3-5.html"></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chapter 4 -->
+      <section>
+        <div class="section-header">
+          <div class="section-title">
+            <h2>第四章：頻譜分析與樂團分工</h2>
+            <span class="section-tag">Chapter 4 · FFT</span>
+          </div>
+          <p class="section-note">使用 FFT 解析頻率能量，拆解低音、中音與高音的視覺角色。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-kind practice">
+              <span class="dot"></span>
+              <span>實戰五</span>
+            </div>
+            <h3 class="card-title">實戰五：樂團分工 (FFT)</h3>
+            <p class="card-subtitle">低音方塊、中音圓形與高音菱形，各自跟隨不同頻段能量。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 4-1</span>
+              </div>
+              <span>檔案：sound4-1.html</span>
+            </div>
+            <a href="sound4-1.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind practice">
+              <span class="dot"></span>
+              <span>實戰六</span>
+            </div>
+            <h3 class="card-title">實戰六：經典 64 段頻譜圖</h3>
+            <p class="card-subtitle">畫出彩虹色 64 段柱狀頻譜，觀察整體頻率分布。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 4-2</span>
+              </div>
+              <span>檔案：sound4-2.html</span>
+            </div>
+            <a href="sound4-2.html"></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chapter 5 -->
+      <section>
+        <div class="section-header">
+          <div class="section-title">
+            <h2>第五章：Boss 關卡與綜合應用</h2>
+            <span class="section-tag">Chapter 5 · Boss</span>
+          </div>
+          <p class="section-note">結合音量、頻譜與粒子系統，完成最終 Boss 級作品。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-kind boss">
+              <span class="dot"></span>
+              <span>Boss A</span>
+            </div>
+            <h3 class="card-title">Boss A：環形聲波雷達</h3>
+            <p class="card-subtitle">以極座標畫出對稱翅膀式雷達，中心低音核心隨節奏跳動。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 5-1</span>
+              </div>
+              <span>檔案：sound5-1.html</span>
+            </div>
+            <a href="sound5-1.html"></a>
+          </article>
+
+          <article class="card">
+            <div class="card-kind boss">
+              <span class="dot"></span>
+              <span>Boss B</span>
+            </div>
+            <h3 class="card-title">Boss B：聲控粒子宇宙</h3>
+            <p class="card-subtitle">重低音觸發彩色粒子爆發，平時由音量控制整體速度與殘影。</p>
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="badge-pill">Sound 5-2</span>
+              </div>
+              <span>檔案：sound5-2.html</span>
+            </div>
+            <a href="sound5-2.html"></a>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <p class="hint">
+      <span>小提示：可以把這個檔案設為伺服器根目錄的首頁 (index.html)，或在簡報中貼連結方便切換示範。</span>
+      <span class="kbd">index.html</span>
+    </p>
+  </main>
+</body>
+</html>
+
